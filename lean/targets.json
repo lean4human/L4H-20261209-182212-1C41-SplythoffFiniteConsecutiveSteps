@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182212-1C41-SplythoffFiniteConsecutiveSteps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a\\in\\mathbb{Z}_{>0}$. For $a$-Splythoff Nim, list the nonzero $P$-positions as pairs $(x,y)$ with $0<x\\le y$, in increasing order of $x$. A single-pile move connects any two distinct positions with the same smaller pile size, so each smaller pile size occurs at most once among the $P$-positions. For consecutive positions $(x,y)$ and $(x',y')$ in this order, take the step vector $(x'-x,y'-y)\\in\\mathbb{Z}^2$. Does the set of distinct step vectors have finite cardinality for every $a$?",
+          "title": "Fokkink–Rust question on finitely many steps in a-Splythoff Nim",
+          "value": "An affirmative answer would bound both coordinate changes between consecutive losing positions for each fixed parameter and allow those changes to be coded by a finite alphabet."
+        },
+        "zh": {
+          "statement": "设 $a\\in\\mathbb{Z}_{>0}$。把 $a$-Splythoff Nim 的非零 $P$ 局面写成数对 $(x,y)$，其中 $0<x\\le y$，并按 $x$ 递增排列。较小堆大小相同的两个不同局面可通过一次单堆取子相连，因此每个较小堆大小至多对应一个 $P$ 局面。对于按此顺序相邻的局面 $(x,y)$ 和 $(x',y')$，取步向量 $(x'-x,y'-y)\\in\\mathbb{Z}^2$。对每个 $a$，不同的步向量是否只有有限种？",
+          "title": "Fokkink–Rust 关于 a-Splythoff Nim 相邻必败局面步向量种类有限的问题",
+          "value": "若答案为是，则对每个固定参数，相邻必败局面的两个坐标变化量都有界，并可用有限字母表为这些变化量编码。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §10, printed p. 19, Question, first sentence.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Rust pose the all-parameter question in §10. Their Theorem 1 and equation (7) give the step set $\\{(2,3),(1,3),(1,2)\\}$ for ordinary Splythoff Nim, the case $a=1$. Tables 9–11 give finite samples for $a=2,3,4$.",
+        "revision": "34760d29260df2dfbe69563d74262897bd705dfd",
+        "sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8"
+      },
+      "state": "preparing",
+      "target_digest": "d6213e94ace3895b0f770c05a0fd07afecc32503aeae4a5ef9c81582d39fd7ca"
+    }
+  }
 }
