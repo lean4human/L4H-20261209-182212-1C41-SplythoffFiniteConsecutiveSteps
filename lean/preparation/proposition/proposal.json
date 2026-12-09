@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\in\\mathbb{Z}_{>0}$.",
+      "id": "parameter",
+      "lean_fragment": "∀ a : ℕ, 0 < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two piles are interchangeable and either may be empty. In normal play the player without a legal move loses. A $P$-position is losing for the player to move.",
+      "id": "normal-play",
+      "lean_fragment": "∀ (q : ℕ × ℕ) (h : SplythoffSteps.move a p q),\n        ¬ smaller q (SplythoffSteps.moveDecreases a p q h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single move removes a positive number of counters from one pile.",
+      "id": "single-move",
+      "lean_fragment": "(q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A double move removes $r$ and $s$ counters from the respective piles, with $r,s>0$ and $|r-s|<a$. Each removal is bounded by the size of its pile.",
+      "id": "double-move",
+      "lean_fragment": "∃ r s : ℕ, 0 < r ∧ 0 < s ∧ r ≤ p.1 ∧ s ≤ p.2 ∧\n    |(r : ℤ) - (s : ℤ)| < (a : ℤ) ∧\n    (q = (p.1 - r, p.2 - s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If a double move empties a pile, the player may split the remainder into two nonempty piles in the same move.",
+      "id": "split-move",
+      "lean_fragment": "((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ 0 < q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a$-Splythoff Nim, list the nonzero $P$-positions as pairs $(x,y)$ with $0<x\\le y$, in increasing order of $x$.",
+      "id": "table",
+      "lean_fragment": "0 < p.1 ∧ p.1 ≤ p.2 ∧ SplythoffSteps.losing a p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single-pile move connects any two distinct positions with the same smaller pile size, so each smaller pile size occurs at most once among the $P$-positions.",
+      "id": "unique-smaller-pile",
+      "lean_fragment": "(q.1 = p.1 ∧ q.2 < p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For consecutive positions $(x,y)$ and $(x',y')$ in this order,",
+      "id": "consecutive",
+      "lean_fragment": "SplythoffSteps.inTable a p ∧ SplythoffSteps.inTable a q ∧ p.1 < q.1 ∧\n    ¬ ∃ m : ℕ × ℕ, SplythoffSteps.inTable a m ∧ p.1 < m.1 ∧ m.1 < q.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take the step vector $(x'-x,y'-y)\\in\\mathbb{Z}^2$.",
+      "id": "step-vector",
+      "lean_fragment": "((q.1 : ℤ) - (p.1 : ℤ), (q.2 : ℤ) - (p.2 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the set of distinct step vectors have finite cardinality for every $a$?",
+      "id": "finiteness",
+      "lean_fragment": "∀ a : ℕ, 0 < a →\n    Set.Finite {d : ℤ × ℤ | ∃ p q : ℕ × ℕ,\n      SplythoffSteps.consecutive a p q ∧ d = SplythoffSteps.step p q}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34760d29260df2dfbe69563d74262897bd705dfd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the legal moves, normal-play losing positions, the order by the smaller pile, and the signed increments between neighboring positions. It states the affirmative finiteness proposition for every positive parameter.",
+      "credit": "Robbert Fokkink and Dan Rust posed the question in the first sentence of §10, printed p. 19 of arXiv:1904.08339v2. Their Theorem 1 and equation (7), with Lemmas 7 and 9, give the case a = 1. Tables 9–11 are finite samples for a = 2, 3, 4.",
+      "motivation": "Fokkink and Rust found recurring step vectors in their samples of losing positions. A finite set of vectors at each fixed parameter permits an encoding by a finite alphabet.",
+      "statement": "Let $a\\in\\mathbb{Z}_{>0}$. For $a$-Splythoff Nim, list the nonzero $P$-positions as pairs $(x,y)$ with $0<x\\le y$, in increasing order of $x$. A single-pile move connects any two distinct positions with the same smaller pile size, so each smaller pile size occurs at most once among the $P$-positions. For consecutive positions $(x,y)$ and $(x',y')$ in this order, take the step vector $(x'-x,y'-y)\\in\\mathbb{Z}^2$. Does the set of distinct step vectors have finite cardinality for every $a$?",
+      "title": "Fokkink–Rust question on finitely many steps in a-Splythoff Nim"
+    },
+    "zh": {
+      "contribution": "Lean 明确定义合法走法、正常玩法的必败局面、按较小堆递增的次序和相邻局面的有符号坐标差，并把每个正整数参数的有限性作为待证命题。",
+      "credit": "Robbert Fokkink 与 Dan Rust 在 arXiv:1904.08339v2 第 10 节、印刷第 19 页 Question 的第一句提出此问。原文定理 1、式（7）及引理 7、9 给出参数为 1 的情形。表 9 至 11 是参数为 2、3、4 的有限样例。",
+      "motivation": "Fokkink 与 Rust 在必败局面的样表中观察到反复出现的步向量。若每个固定参数的步向量集合有限，就能用有限字母表编码。",
+      "statement": "设 $a\\in\\mathbb{Z}_{>0}$。把 $a$-Splythoff Nim 的非零 $P$ 局面写成数对 $(x,y)$，其中 $0<x\\le y$，并按 $x$ 递增排列。较小堆大小相同的两个不同局面可通过一次单堆取子相连，因此每个较小堆大小至多对应一个 $P$ 局面。对于按此顺序相邻的局面 $(x,y)$ 和 $(x',y')$，取步向量 $(x'-x,y'-y)\\in\\mathbb{Z}^2$。对每个 $a$，不同的步向量是否只有有限种？",
+      "title": "Fokkink–Rust 关于 a-Splythoff Nim 相邻必败局面步向量种类有限的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182212-1C41-SplythoffFiniteConsecutiveSteps",
+  "review_scope": {
+    "boundary_cases": "Single moves allow a pile to become empty. A double can clear either pile, while a split requires enough remainder for two positive piles. Including the omitted terminal entry changes the step set by at most one vector.",
+    "correspondence": {
+      "conclusion": "For each fixed positive parameter, the set of integer vectors realized by consecutive nonterminal losing positions is finite.",
+      "correspondence": "The bilingual publication fields specify the same move rules and step ordering as the frozen README and Lean definitions. The consecutive predicate implements precisely the absence of a table entry between two strictly ordered smaller pile sizes.",
+      "definitions": "The target models the two interchangeable natural-sized piles, single and double removals, the optional split after a legal double clears a pile, normal-play losing positions, sorted table entries, adjacency, and signed coordinate differences.",
+      "hypotheses": "The parameter is positive. A double takes positive amounts within both pile capacities and with their absolute difference strictly below the parameter. A split uses the same double and divides the remaining counters into two positive piles.",
+      "reviewer": "site-review-DHaPfWvS941ojX3CgMKoIpQ29PHMZ47ZMQMdCxjf9YM",
+      "scope": "The source target is the affirmative first question of §10. The next sentence asks fixed-word questions for the separate cases a = 2 and a = 3. Section 9 concerns the distinct Sprague–Grundy questions.",
+      "source_statement": "Robbert Fokkink and Dan Rust, A Modification of Wythoff Nim, arXiv:1904.08339v2, §10, printed p. 19, first sentence of the Question. It asks whether each parameter has finitely many distinct steps in its P-position table."
+    },
+    "dependencies": "The target uses Mathlib, strict decrease of the pile sum, well-founded recursion and Set.Finite. Theorem 1 and equation (7) provide literature evidence for one parameter and are separate from the target definition.",
+    "domains": "The parameter and pile sizes use natural numbers, with a positivity condition on the parameter. Steps lie in integer pairs, and the representative of an unordered nonterminal losing pair has a positive smaller coordinate.",
+    "nonvacuity": "The positive parameter includes a = 1. Table 4 supplies distinct consecutive nonterminal losing positions (1, 2) and (3, 5), with step vector (2, 3).",
+    "preparer": "site-publication-34760d29260df2dfbe69563d74262897bd705dfd",
+    "reviewer": "site-review-DHaPfWvS941ojX3CgMKoIpQ29PHMZ47ZMQMdCxjf9YM",
+    "source_sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8",
+    "target_digest": "d6213e94ace3895b0f770c05a0fd07afecc32503aeae4a5ef9c81582d39fd7ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §10, printed p. 19, Question, first sentence.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Rust pose the all-parameter question in §10. Their Theorem 1 and equation (7) give the step set $\\{(2,3),(1,3),(1,2)\\}$ for ordinary Splythoff Nim, the case $a=1$. Tables 9–11 give finite samples for $a=2,3,4$.",
+    "revision": "34760d29260df2dfbe69563d74262897bd705dfd",
+    "sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8"
+  },
+  "source_digest": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8",
+  "sources": {
+    "README.md": {
+      "sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef SplythoffSteps.orientedMove (a : ℕ) (p q : ℕ × ℕ) : Prop :=\n  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  (∃ r s : ℕ, 0 < r ∧ 0 < s ∧ r ≤ p.1 ∧ s ≤ p.2 ∧\n    |(r : ℤ) - (s : ℤ)| < (a : ℤ) ∧\n    (q = (p.1 - r, p.2 - s) ∨\n      ((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ 0 < q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s))))\n\ndef SplythoffSteps.move (a : ℕ) (p q : ℕ × ℕ) : Prop :=\n  SplythoffSteps.orientedMove a p q ∨ SplythoffSteps.orientedMove a p (q.2, q.1)\n\nprivate theorem SplythoffSteps.orientedMoveDecreases (a : ℕ) (p q : ℕ × ℕ)\n    (h : SplythoffSteps.orientedMove a p q) : q.1 + q.2 < p.1 + p.2 := by\n  rcases h with ⟨hx, hy⟩ | ⟨hx, hy⟩ | ⟨r, s, hr, hs, hrp, hsp, _, hresult⟩\n  · omega\n  · omega\n  · rcases hresult with hsubtract | ⟨_, _, _, hsum⟩\n    · rw [hsubtract]\n      change (p.1 - r) + (p.2 - s) < p.1 + p.2\n      omega\n    · omega\n\nprivate theorem SplythoffSteps.moveDecreases (a : ℕ) (p q : ℕ × ℕ)\n    (h : SplythoffSteps.move a p q) : q.1 + q.2 < p.1 + p.2 := by\n  rcases h with h | h\n  · exact SplythoffSteps.orientedMoveDecreases a p q h\n  · simpa [Nat.add_comm] using SplythoffSteps.orientedMoveDecreases a p (q.2, q.1) h\n\nnoncomputable def SplythoffSteps.losing (a : ℕ) : ℕ × ℕ → Prop :=\n  (measure (fun p : ℕ × ℕ => p.1 + p.2)).wf.fix (C := fun _ => Prop)\n    (fun p smaller =>\n      ∀ (q : ℕ × ℕ) (h : SplythoffSteps.move a p q),\n        ¬ smaller q (SplythoffSteps.moveDecreases a p q h))\n\ndef SplythoffSteps.inTable (a : ℕ) (p : ℕ × ℕ) : Prop :=\n  0 < p.1 ∧ p.1 ≤ p.2 ∧ SplythoffSteps.losing a p\n\ndef SplythoffSteps.consecutive (a : ℕ) (p q : ℕ × ℕ) : Prop :=\n  SplythoffSteps.inTable a p ∧ SplythoffSteps.inTable a q ∧ p.1 < q.1 ∧\n    ¬ ∃ m : ℕ × ℕ, SplythoffSteps.inTable a m ∧ p.1 < m.1 ∧ m.1 < q.1\n\ndef SplythoffSteps.step (p q : ℕ × ℕ) : ℤ × ℤ :=\n  ((q.1 : ℤ) - (p.1 : ℤ), (q.2 : ℤ) - (p.2 : ℤ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ, 0 < a →\n    Set.Finite {d : ℤ × ℤ | ∃ p q : ℕ × ℕ,\n      SplythoffSteps.consecutive a p q ∧ d = SplythoffSteps.step p q}\n",
+    "state": "preparing",
+    "target_digest": "d6213e94ace3895b0f770c05a0fd07afecc32503aeae4a5ef9c81582d39fd7ca"
+  },
+  "target_id": "proposition"
+}

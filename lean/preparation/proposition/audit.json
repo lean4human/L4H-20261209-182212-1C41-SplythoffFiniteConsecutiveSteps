@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value one recovers ordinary Splythoff Nim and the implication excludes zero.",
+      "clause": "parameter",
+      "conclusion": "Each eligible parameter has its own finiteness obligation under this binder.",
+      "definitions": "The paper parameter a is the same natural argument used throughout the legal moves, losing predicate and table.",
+      "dependencies": "The parameter is cast to an integer inside the absolute-difference test.",
+      "hypotheses": "The test 0 < a is the positivity hypothesis used by both statements.",
+      "nonvacuity": "The hypotheses apply at a = 1, 2, 3, 4 and every larger natural parameter.",
+      "quantifiers": "The universal binder ranges over all natural numbers and its implication selects every positive value.",
+      "scope_and_credit": "The parameter comes from the a-Wythoff convention in §1 and its split extension in §10 of Fokkink and Rust.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pair has no follower. A position with exactly one positive pile has a single move to the empty pair.",
+      "clause": "normal-play",
+      "conclusion": "The predicate gives the normal-play P-positions used to form the table.",
+      "definitions": "A position is losing when every legal follower is winning. The move relation accepts either ordering of q, and the oriented rules are invariant under simultaneous pile exchange.",
+      "dependencies": "The well-founded fixpoint uses the pile sum and the moveDecreases lemma. A swap alone cannot decrease this sum.",
+      "hypotheses": "Both piles have natural sizes and the recursive calls are justified by strict decrease of the total number of counters.",
+      "nonvacuity": "The terminal position loses, and a position consisting of one counter in either pile wins.",
+      "quantifiers": "The recursion tests every legal follower q of each natural-coordinate position p.",
+      "scope_and_credit": "The losing-position convention is in §1, printed p. 2, and the recursion is described in §3, printed p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pile can be reduced to zero and a pile already at zero cannot be reduced.",
+      "clause": "single-move",
+      "conclusion": "These alternatives give precisely one-pile reductions before the optional reordering of the destination.",
+      "definitions": "A strict decrease of one natural coordinate represents removal of a positive integer number of counters.",
+      "dependencies": "The move relation also admits a swapped destination so the board can be viewed as an unordered pair of heaps.",
+      "hypotheses": "The resulting coordinate is natural, so removal stays within the available counters.",
+      "nonvacuity": "The transition from (1, 2) to (1, 0) is a legal single move for every positive parameter.",
+      "quantifiers": "Each of the two alternatives picks the reduced pile and leaves the other coordinate fixed.",
+      "scope_and_credit": "The single-pile rule is inherited from Wythoff Nim in §1 and is named in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A difference exactly a is forbidden. When a is one, the integer difference must be zero.",
+      "clause": "double-move",
+      "conclusion": "The direct option sends the piles to their respective remainders after those removals.",
+      "definitions": "The signed integer difference followed by absolute value measures the gap between the removed amounts.",
+      "dependencies": "Bounds on r and s make natural subtraction the exact remainder operation. Destination swapping allows either presentation of the heaps.",
+      "hypotheses": "Both removals are positive, each respects its pile capacity, and the absolute difference is strictly less than a.",
+      "nonvacuity": "Positive equal removals are legal for every positive a when both piles contain enough counters.",
+      "quantifiers": "Existentially chosen natural amounts r and s are available independently for each potential move.",
+      "scope_and_credit": "The paper states the parameterized difference bound and the requirement to remove from both piles in §10, printed p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A remainder of zero or one cannot be split into two positive piles. The direct double stays legal in those cases.",
+      "clause": "split-move",
+      "conclusion": "The follower is the direct result of a double followed by splitting the leftover heap within the same move.",
+      "definitions": "Equality of either removal with its pile size means that heap clears. The target sizes are positive and partition the total remainder.",
+      "dependencies": "The outer double-move hypotheses govern the split branch, and both target coordinates remain smaller in total than the starting pair.",
+      "hypotheses": "The positive, bounded double removal and the strict difference bound still apply to the split alternative.",
+      "nonvacuity": "The source example from (4, 7) to (1, 2) takes four from each pile and splits the remaining three.",
+      "quantifiers": "This alternative uses the same existential pair of removal counts as the preceding double-move tests.",
+      "scope_and_credit": "This is the optional split introduced in §2, printed p. 4, and generalized in §10, printed p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted terminal position (0, 0) is the only losing position with an empty pile, since every other such position can move to it.",
+      "clause": "table",
+      "conclusion": "The resulting table entries are the nonzero P-positions ordered by their smaller pile sizes as used in consecutive.",
+      "definitions": "The predicate chooses the sorted representative of each nonterminal losing position, with the smaller heap first.",
+      "dependencies": "The move rules and well-founded losing predicate determine membership. No closed-form enumeration is a premise.",
+      "hypotheses": "The left coordinate must be positive, the right coordinate at least as large, and the pair losing.",
+      "nonvacuity": "For a = 1, Table 4 exhibits eligible sorted positions including (1, 2) and (3, 5).",
+      "quantifiers": "For each fixed parameter the table contains all natural-coordinate pairs satisfying this conjunction.",
+      "scope_and_credit": "Table 4 and Tables 9–11 use nonterminal pairs in ascending smaller-pile order, as also described in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument includes a sorted diagonal pair as one of the candidates and uses only the unequal second coordinates.",
+      "clause": "unique-smaller-pile",
+      "conclusion": "The candidate with larger second coordinate would have a losing follower if both were losing, so table entries cannot tie in the first coordinate.",
+      "definitions": "The single-move alternatives reduce the larger second coordinate to the smaller while fixing the first coordinate.",
+      "dependencies": "The argument uses inTable, the single-move disjunct and the losing fixpoint. The strict comparison in consecutive uses the resulting tie-free order.",
+      "hypotheses": "Both candidates are sorted representatives and their smaller pile sizes are assumed equal for this argument.",
+      "nonvacuity": "The single move from (2, 5) to (2, 3) exhibits the same-first-coordinate obstruction for every a.",
+      "quantifiers": "Any two distinct sorted table candidates with equal first coordinates have unequal second coordinates.",
+      "scope_and_credit": "The observation follows from the move conventions in §§1–3 and explains the manuscript ordering of the §10 table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal and reversed endpoints are excluded. The intermediate check ignores winning positions and the omitted origin.",
+      "clause": "consecutive",
+      "conclusion": "The predicate selects exactly the neighboring columns in the chosen order, including neighbors with a gap in their smaller pile sizes.",
+      "definitions": "Consecutive means strictly ordered in the smaller coordinate with no table entry strictly between those two coordinates.",
+      "dependencies": "The same smaller pile cannot occur twice by the single-move argument. Natural first coordinates provide the discrete order on the table.",
+      "hypotheses": "Both endpoints must lie in the table and the first endpoint must have the smaller first coordinate.",
+      "nonvacuity": "The first two columns in Table 4 are neighbors even though their smaller pile sizes differ by two.",
+      "quantifiers": "For each fixed a, the two chosen table entries are compared with every possible intermediate natural pair.",
+      "scope_and_credit": "This encodes the adjacency used for the step codes in Tables 9–11 on printed p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first component is positive on consecutive pairs. The formalization imposes no sign condition on the second component.",
+      "clause": "step-vector",
+      "conclusion": "The vector records both signed increments in the same order as the smaller and larger heap coordinates.",
+      "definitions": "Each coordinate is coerced to the integers before subtracting the earlier coordinate from the later coordinate.",
+      "dependencies": "The use of integer rather than natural difference is what retains a possible decrease in a coordinate.",
+      "hypotheses": "The surrounding set requires consecutive a p q. The difference function itself is defined on arbitrary natural pairs.",
+      "nonvacuity": "The ordinary-game columns (1, 2) and (3, 5) yield the vector (2, 3), as already seen in Table 4.",
+      "quantifiers": "For each ordered adjacent pair p, q the definition produces an integer pair of coordinate changes.",
+      "scope_and_credit": "The paper gives explicit pairs of increments for Table 9, such as (1, 5), (2, 4) and (1, 3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding the terminal column could add at most its single outgoing adjacent vector and leaves the finiteness assertion equivalent.",
+      "clause": "finiteness",
+      "conclusion": "The frozen proposition is the affirmative answer to the first sentence of the Question in §10.",
+      "definitions": "Set.Finite expresses finite cardinality and counts each vector once regardless of the number of realizing positions.",
+      "dependencies": "The target uses Set.Finite and the internal definitions of consecutive and step. It imports Mathlib alone.",
+      "hypotheses": "The moves, normal play, and table definitions are fixed as in the preceding clauses. The parameter must be positive.",
+      "nonvacuity": "Table 4 supplies actual consecutive vectors. Theorem 1 and equation (7) settle the parameter-one instance.",
+      "quantifiers": "Every positive a is tested separately. The set contains a vector exactly when there exist consecutive entries realizing it at that a.",
+      "scope_and_credit": "The universal question is due to Fokkink and Rust. The following sentence asks separate substitution questions at a = 2 and a = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fed2b66147b7a6c4ed8a56ae511409e1d994a625e9a5666e67131a38dafb0c3e",
+  "repository": "lean4human/L4H-20261209-182212-1C41-SplythoffFiniteConsecutiveSteps",
+  "reviewer_operation": "site-review-DHaPfWvS941ojX3CgMKoIpQ29PHMZ47ZMQMdCxjf9YM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of the Question on printed p. 19 asks for finite distinct steps at each positive parameter. Sections 1–3 and the start of §10 supply normal play and the move rules, and Tables 9–11 identify steps as the successive coordinate differences of the P-position columns. The frozen manuscript states these conventions explicitly. The ten exact manuscript and Lean excerpts account for the parameter, normal play, every move form, the table and its ordering, consecutive columns, signed steps, and finiteness. Omitting the origin can remove at most one vector. The following sentence on substitutions at parameters two and three and the §9 questions are separately located. The ordinary-game result supplies the case a = 1.",
+  "source_digest": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8",
+  "target_id": "proposition"
+}
