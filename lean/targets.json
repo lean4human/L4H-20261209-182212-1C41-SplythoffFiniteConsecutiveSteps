@@ -24,6 +24,30 @@
           "value": "若答案为是，则对每个固定参数，相邻必败局面的两个坐标变化量都有界，并可用有限字母表为这些变化量编码。"
         }
       },
+      "review": {
+        "boundary_cases": "Single moves allow a pile to become empty. A double can clear either pile, while a split requires enough remainder for two positive piles. Including the omitted terminal entry changes the step set by at most one vector.",
+        "correspondence": {
+          "conclusion": "For each fixed positive parameter, the set of integer vectors realized by consecutive nonterminal losing positions is finite.",
+          "correspondence": "The bilingual publication fields specify the same move rules and step ordering as the frozen README and Lean definitions. The consecutive predicate implements precisely the absence of a table entry between two strictly ordered smaller pile sizes.",
+          "definitions": "The target models the two interchangeable natural-sized piles, single and double removals, the optional split after a legal double clears a pile, normal-play losing positions, sorted table entries, adjacency, and signed coordinate differences.",
+          "hypotheses": "The parameter is positive. A double takes positive amounts within both pile capacities and with their absolute difference strictly below the parameter. A split uses the same double and divides the remaining counters into two positive piles.",
+          "reviewer": "site-review-DHaPfWvS941ojX3CgMKoIpQ29PHMZ47ZMQMdCxjf9YM",
+          "scope": "The source target is the affirmative first question of §10. The next sentence asks fixed-word questions for the separate cases a = 2 and a = 3. Section 9 concerns the distinct Sprague–Grundy questions.",
+          "source_statement": "Robbert Fokkink and Dan Rust, A Modification of Wythoff Nim, arXiv:1904.08339v2, §10, printed p. 19, first sentence of the Question. It asks whether each parameter has finitely many distinct steps in its P-position table."
+        },
+        "dependencies": "The target uses Mathlib, strict decrease of the pile sum, well-founded recursion and Set.Finite. Theorem 1 and equation (7) provide literature evidence for one parameter and are separate from the target definition.",
+        "domains": "The parameter and pile sizes use natural numbers, with a positivity condition on the parameter. Steps lie in integer pairs, and the representative of an unordered nonterminal losing pair has a positive smaller coordinate.",
+        "evidence": {
+          "audit_sha256": "ccc1b4646b24d901215e899c64e47d619d02dece699118cbc549b3bc1fc687b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fed2b66147b7a6c4ed8a56ae511409e1d994a625e9a5666e67131a38dafb0c3e"
+        },
+        "nonvacuity": "The positive parameter includes a = 1. Table 4 supplies distinct consecutive nonterminal losing positions (1, 2) and (3, 5), with step vector (2, 3).",
+        "preparer": "site-publication-34760d29260df2dfbe69563d74262897bd705dfd",
+        "reviewer": "site-review-DHaPfWvS941ojX3CgMKoIpQ29PHMZ47ZMQMdCxjf9YM",
+        "source_sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8",
+        "target_digest": "d6213e94ace3895b0f770c05a0fd07afecc32503aeae4a5ef9c81582d39fd7ca"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "34760d29260df2dfbe69563d74262897bd705dfd",
         "sha256": "66250903b2fba9341f51990cd695a332e14674b3e5360317e6a7570b3e8df9c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6213e94ace3895b0f770c05a0fd07afecc32503aeae4a5ef9c81582d39fd7ca"
     }
   }
